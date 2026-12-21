@@ -1,12 +1,12 @@
 """Shared defaults for existing and new Aurora entries."""
 
 PHRASE_LISTS = {
-    "phrases": ("Сек+ундочку.", "Сейч+ас попр+обую.", "Одн+у сек+унду."),
-    "search_phrases": ("Сейч+ас поищ+у.", "Поищ+у в сет+и.", "Сейч+ас уточн+ю."),
+    "phrases": ("Секундочку.", "Сейчас попробую.", "Одну секунду."),
+    "search_phrases": ("Сейчас поищу.", "Поищу в сети.", "Сейчас уточню."),
     "weather_phrases": (
-        "Свер+юсь с прогн+озом.",
-        "Сейч+ас посмотр+ю пог+оду.",
-        "Пров+ерю прогн+оз.",
+        "Сверюсь с прогнозом.",
+        "Сейчас посмотрю погоду.",
+        "Проверю прогноз.",
     ),
 }
 
@@ -32,4 +32,11 @@ DEFAULTS = {
 
 def settings(options, sid=None):
     base = {key: options.get(key, value) for key, value in DEFAULTS.items()}
-    return {**base, **options.get("speakers", {}).get(sid, {})}
+    base.update(options.get("speakers", {}).get(sid, {}))
+    # Older HA profiles may contain saved copies of the original defaults.
+    for key, defaults in PHRASE_LISTS.items():
+        base[key] = [
+            plain if (plain := phrase.replace("+", "")) in defaults else phrase
+            for phrase in base[key]
+        ]
+    return base
