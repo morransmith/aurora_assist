@@ -1,0 +1,128 @@
+{
+  "title": "Aurora Assist",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aurora Assist",
+        "description": "Enter your existing llama.cpp conversation entity ID.",
+        "data": {
+          "source": "Source entity ID"
+        }
+      },
+      "reconfigure": {
+        "title": "Change llama.cpp agent",
+        "description": "Enter your existing llama.cpp conversation entity ID.",
+        "data": {
+          "source": "Source entity ID"
+        }
+      }
+    },
+    "error": {
+      "invalid": "Choose an enabled built-in llama.cpp conversation entity."
+    },
+    "abort": {
+      "already_configured": "This agent is already configured.",
+      "reconfigure_successful": "Agent updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aurora Assist",
+        "menu_options": {
+          "general": "Shared settings and phrases",
+          "satellite": "Individual speaker",
+          "restore": "Restore shared defaults"
+        }
+      },
+      "general": {
+        "title": "Shared settings",
+        "description": "One short phrase per line. Duplicates and blank lines are removed. The startup margin applies in both modes.",
+        "data": {
+          "enabled": "Speak before the first tool call",
+          "phrases": "Home control",
+          "randomize": "Random selection (off for sequential order)",
+          "cache": "Use HA file cache",
+          "automatic": "Measure audio duration",
+          "margin": "Playback startup margin",
+          "duration": "Fixed or fallback duration",
+          "max_duration": "Maximum measured wait",
+          "tts_timeout": "Timeout for automatic audio preparation",
+          "play_timeout": "Player command timeout",
+          "search_phrases": "Web search",
+          "weather_phrases": "Weather"
+        },
+        "data_description": {
+          "enabled": "Announce once before the first tool if the answer has not started.",
+          "phrases": "Used for commands, home status and other tools.",
+          "randomize": "Turn off to cycle through each list separately for each speaker.",
+          "cache": "Reuse synthesized audio to reduce latency.",
+          "automatic": "Measure audio length so the answer does not interrupt the phrase.",
+          "margin": "Added in both modes. Increase if the end of the phrase is cut off.",
+          "duration": "Time to wait in manual mode or when audio length is unknown.",
+          "max_duration": "Caps the measured duration before the startup margin is added.",
+          "tts_timeout": "Skip the phrase if audio preparation takes longer.",
+          "play_timeout": "Limits how long to wait for the player to accept the command.",
+          "search_phrases": "For searching or reading a page. Only one phrase plays per request.",
+          "weather_phrases": "For current conditions and forecasts at home or in another city."
+        }
+      },
+      "satellite": {
+        "title": "Select speaker",
+        "data": {
+          "satellite": "Assist satellite"
+        }
+      },
+      "profile": {
+        "title": "Speaker profile",
+        "menu_options": {
+          "custom": "View or edit settings",
+          "inherit": "Use shared settings"
+        }
+      },
+      "custom": {
+        "title": "{speaker}",
+        "description": "Saving creates a separate profile for this speaker. One short phrase per line. Duplicates and blank lines are removed. The startup margin applies in both modes.",
+        "data": {
+          "enabled": "Speak before the first tool call",
+          "phrases": "Home control",
+          "randomize": "Random selection (off for sequential order)",
+          "cache": "Use HA file cache",
+          "automatic": "Measure audio duration",
+          "margin": "Playback startup margin",
+          "duration": "Fixed or fallback duration",
+          "max_duration": "Maximum measured wait",
+          "tts_timeout": "Timeout for automatic audio preparation",
+          "play_timeout": "Player command timeout",
+          "search_phrases": "Web search",
+          "weather_phrases": "Weather"
+        },
+        "data_description": {
+          "enabled": "Announce once before the first tool if the answer has not started.",
+          "phrases": "Used for commands, home status and other tools.",
+          "randomize": "Turn off to cycle through each list separately for each speaker.",
+          "cache": "Reuse synthesized audio to reduce latency.",
+          "automatic": "Measure audio length so the answer does not interrupt the phrase.",
+          "margin": "Added in both modes. Increase if the end of the phrase is cut off.",
+          "duration": "Time to wait in manual mode or when audio length is unknown.",
+          "max_duration": "Caps the measured duration before the startup margin is added.",
+          "tts_timeout": "Skip the phrase if audio preparation takes longer.",
+          "play_timeout": "Limits how long to wait for the player to accept the command.",
+          "search_phrases": "For searching or reading a page. Only one phrase plays per request.",
+          "weather_phrases": "For current conditions and forecasts at home or in another city."
+        }
+      },
+      "inherit": {
+        "title": "Remove custom profile?",
+        "description": "The speaker {speaker} will follow the shared settings again."
+      },
+      "restore": {
+        "title": "Restore defaults?",
+        "description": "Replaces shared phrases and settings. Individual profiles are kept."
+      }
+    },
+    "error": {
+      "empty_phrases": "Keep at least one phrase. Use the switch to disable announcements."
+    }
+  }
+}
